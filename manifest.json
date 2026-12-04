@@ -1,0 +1,17 @@
+{
+  "name": "열일러 · 직장인 몬스터 퇴치",
+  "short_name": "열일러",
+  "description": "직장인 스트레스 해소 몬스터 퇴치 게임 — 키보드 검을 든 열일러의 회사 탈출",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fdf7ee",
+  "theme_color": "#fdf7ee",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
