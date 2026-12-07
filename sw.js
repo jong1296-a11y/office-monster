@@ -1,5 +1,5 @@
 /* Service worker for 열일러 · 직장인 몬스터 퇴치 — offline-first shell + 인트로 영상 */
-const CACHE = 'office-monster-pwa-v2';
+const CACHE = 'office-monster-pwa-v3';
 const ASSETS = [
   './',
   './index.html',

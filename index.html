@@ -232,6 +232,56 @@ body::before{
 .spark{position:absolute;width:10px;height:10px;pointer-events:none;animation:sparkOut .38s ease-out forwards}
 .spark:before{content:'';position:absolute;inset:0;background:#fff3a8;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);box-shadow:0 0 6px #ffd34d}
 @keyframes sparkOut{0%{transform:translate(0,0) scale(.4) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.15) rotate(180deg);opacity:0}}
+/* ---------- v4: 몬스터 피격 아우라 · 충격파 ---------- */
+.m-img{position:relative;z-index:2}
+.monster-wrap.hit .m-wrap-in .m-img{animation:mhit .3s cubic-bezier(.2,.9,.3,1);filter:drop-shadow(0 6px 8px rgba(110,70,30,.22)) brightness(1.34) saturate(.62)}
+@keyframes mhit{
+  0%{transform:none}
+  12%{transform:translate(11px,3px) scale(1.07,.89) rotate(3deg)}
+  30%{transform:translate(15px,-1px) scale(.95,1.05) rotate(-2deg)}
+  52%{transform:translate(7px,2px) scale(1.03,.97) rotate(1.2deg)}
+  74%{transform:translate(3px,0) scale(.99,1.01) rotate(-.5deg)}
+  100%{transform:none}
+}
+.shake-hard{animation:shakeHard .34s ease}
+@keyframes shakeHard{0%,100%{transform:translate(0,0)}16%{transform:translate(-5px,2px) rotate(-.35deg)}34%{transform:translate(5px,-2px) rotate(.35deg)}52%{transform:translate(-4px,-2px)}70%{transform:translate(3px,2px)}86%{transform:translate(-2px,0)}}
+.shake-ultra{animation:shakeUltra .44s ease}
+@keyframes shakeUltra{0%,100%{transform:translate(0,0) rotate(0)}12%{transform:translate(-7px,3px) rotate(-.6deg)}26%{transform:translate(7px,-3px) rotate(.6deg)}42%{transform:translate(-6px,-2px) rotate(-.4deg)}58%{transform:translate(5px,3px) rotate(.4deg)}74%{transform:translate(-3px,1px)}88%{transform:translate(2px,-1px)}}
+.m-aura{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.m-aura-back{z-index:1}
+.m-aura-front{z-index:3}
+.m-fever-glow{position:absolute;left:-16%;right:-16%;top:-10%;bottom:-2%;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .3s ease;
+  background:conic-gradient(from 0deg,#ff5d7a,#ffb03a,#ffe94d,#5ce08a,#4bd3ff,#a97bff,#ff5d7a);filter:blur(10px);
+  -webkit-mask-image:radial-gradient(closest-side,transparent 42%,#000 62%,transparent 94%);mask-image:radial-gradient(closest-side,transparent 42%,#000 62%,transparent 94%)}
+.monster-wrap.fever-aura .m-fever-glow{opacity:.85;animation:feverSpin 1.6s linear infinite}
+@keyframes feverSpin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.07)}100%{transform:rotate(360deg) scale(1)}}
+.aura-glow{position:absolute;left:var(--cx,50%);top:var(--cy,50%);width:var(--aw,140px);height:var(--ah,140px);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.95),var(--ac,#ffc06b) 40%,var(--ac2,#ff7f33) 62%,rgba(255,255,255,0) 84%);
+  transform:translate(-50%,-50%) scale(.5);opacity:0;filter:blur(5px);animation:auraGlow .46s ease-out forwards;animation-delay:var(--d,0ms)}
+.aura-glow.hot{background:radial-gradient(closest-side,rgba(255,255,255,1),rgba(255,255,255,.9) 26%,var(--ac,#ffc06b) 52%,rgba(255,255,255,0) 80%);filter:blur(2px)}
+.aura-glow,.aura-sil,.aura-ring,.aura-ray,.aura-p{pointer-events:none}
+@keyframes auraGlow{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}18%{opacity:.92;transform:translate(-50%,-50%) scale(.9)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.26)}}
+.aura-sil{position:absolute;pointer-events:none;object-fit:fill;filter:brightness(0) saturate(0) drop-shadow(0 0 8px var(--ac,#ffc06b)) drop-shadow(0 0 18px var(--ac2,#ff7f33));opacity:0;transform-origin:50% 100%;animation:auraSil .46s ease-out forwards}
+@keyframes auraSil{0%{opacity:0;transform:scale(.97)}20%{opacity:.9;transform:scale(1.02)}100%{opacity:0;transform:scale(1.05)}}
+.aura-ring{position:absolute;left:var(--cx,50%);top:var(--cy,50%);width:var(--aw,140px);height:var(--ah,140px);border-radius:50%;
+  border:3px solid var(--ac,#ffc06b);box-shadow:0 0 12px var(--ac,#ffc06b),0 0 26px var(--ac2,#ff7f33),inset 0 0 12px var(--ac,#ffc06b);
+  transform:translate(-50%,-50%) scale(.3);opacity:0;animation:auraRing .64s cubic-bezier(.18,.72,.3,1) forwards;animation-delay:var(--d,0ms)}
+.aura-ring.strong{border-width:5px;box-shadow:0 0 16px var(--ac,#ffc06b),0 0 34px var(--ac2,#ff7f33),inset 0 0 16px var(--ac,#ffc06b)}
+.aura-star{position:absolute;left:var(--cx,50%);top:var(--cy,50%);width:var(--w,110px);height:var(--w,110px);margin-left:calc(var(--w,110px) * -.5);margin-top:calc(var(--w,110px) * -.5);
+  background:radial-gradient(circle,#fff 0 17%,var(--ac,#ffd24a) 33%,var(--ac2,#ff7a1f) 48%,rgba(255,255,255,0) 72%);
+  clip-path:polygon(50% 0,58% 38%,86% 14%,66% 42%,100% 50%,66% 58%,86% 86%,58% 62%,50% 100%,42% 62%,14% 86%,34% 58%,0 50%,34% 42%,14% 14%,42% 38%);
+  opacity:0;filter:drop-shadow(0 0 10px var(--ac,#ffd24a));animation:auraStar .52s cubic-bezier(.2,.9,.3,1) forwards;animation-delay:var(--d,0ms);pointer-events:none}
+@keyframes auraStar{0%{opacity:0;transform:scale(.2) rotate(-20deg)}22%{opacity:1;transform:scale(1.04) rotate(4deg)}100%{opacity:0;transform:scale(1.36) rotate(22deg)}}
+@keyframes auraRing{0%{opacity:0;transform:translate(-50%,-50%) scale(.28)}9%{opacity:1}55%{opacity:.82}100%{opacity:0;transform:translate(-50%,-50%) scale(var(--rs,1.42))}}
+.aura-ray{position:absolute;left:var(--cx,50%);top:var(--cy,50%);width:var(--rl,60px);height:4px;border-radius:4px;
+  background:linear-gradient(90deg,var(--ac2,#ff7f33),var(--ac,#ffc06b) 46%,rgba(255,255,255,0));transform-origin:0 50%;
+  transform:translate(0,-50%) rotate(var(--a,0deg)) scaleX(.12);opacity:0;filter:blur(.3px);box-shadow:0 0 9px var(--ac,#ffc06b),0 0 18px var(--ac2,#ff7f33);
+  animation:auraRay .56s cubic-bezier(.2,.8,.3,1) forwards;animation-delay:var(--d,0ms)}
+@keyframes auraRay{0%{opacity:0;transform:translate(0,-50%) rotate(var(--a,0deg)) scaleX(.12)}16%{opacity:1;transform:translate(0,-50%) rotate(var(--a,0deg)) scaleX(1)}100%{opacity:0;transform:translate(0,-50%) rotate(var(--a,0deg)) scaleX(1.3)}}
+.aura-p{position:absolute;left:var(--cx,50%);top:var(--cy,50%);width:var(--s,8px);height:var(--s,8px);margin:calc(var(--s,8px) * -.5) 0 0 calc(var(--s,8px) * -.5);border-radius:50%;
+  background:radial-gradient(circle,#fff 10%,var(--ac,#ffc06b) 60%,rgba(255,255,255,0) 88%);box-shadow:0 0 9px var(--ac,#ffc06b);
+  opacity:0;animation:auraP .66s cubic-bezier(.16,.8,.3,1) forwards;animation-delay:var(--d,0ms)}
+@keyframes auraP{0%{opacity:0;transform:translate(0,0) scale(.25)}16%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0),var(--dy,0)) scale(.62)}}
 /* ---------- 검격 이펙트 ---------- */
 .slash-wrap{position:absolute;inset:0;pointer-events:none;z-index:8;overflow:visible}
 .slash-svg{position:absolute;left:0;top:0;overflow:visible}
@@ -682,9 +732,11 @@ body::before{
             <div class="m-hp" id="mHp"><b id="mHpFill"></b><span id="mHpText">120 / 120</span></div>
           </div>
           <div class="boss-timer" id="bossTimer"><i><b id="btFill"></b></i><span id="btText">30초</span></div>
-          <div class="m-wrap-in">
+          <div class="m-wrap-in" id="mWrapIn">
             <div class="m-crown" id="mCrown">👑</div>
             <div class="m-bubble" id="mBubble">야근은… 즐거워…</div>
+            <div class="m-aura m-aura-back" id="mAuraBack" aria-hidden="true"><div class="m-fever-glow"></div></div>
+            <div class="m-aura m-aura-front" id="mAuraFront" aria-hidden="true"></div>
             <img class="m-img" id="mImg" alt="">
           </div>
         </div>
@@ -1221,7 +1273,7 @@ body::before{
   ['avaFace', 'lvlBadge', 'rankTag', 'xpFill', 'xpText', 'goldVal', 'diaVal', 'missionN', 'missionChip',
     'zoneChipText', 'stageBadge', 'sbFloor', 'sbName', 'sbFill', 'bubble', 'hero', 'heroImg', 'heroRig', 'bladeTip',
     'monsterWrap', 'mTitle', 'mName', 'mHp', 'mHpFill', 'mHpText', 'bossTimer', 'btFill', 'btText',
-    'mImg', 'mBubble', 'fx', 'flash', 'banner', 'bannerText', 'bannerSub', 'retryBar', 'retryText', 'retryBtn',
+    'mImg', 'mBubble', 'mWrapIn', 'mAuraBack', 'mAuraFront', 'fx', 'flash', 'banner', 'bannerText', 'bannerSub', 'retryBar', 'retryText', 'retryBtn',
     'btnAttack', 'btnCoffee', 'btnRest', 'coffeeLv', 'coffeeState', 'restGauge', 'restState',
     'atkPower', 'dpsVal', 'wgrid', 'weaponHint', 'arenaBg', 'arenaTint', 'toast', 'mroot',
     'meAva', 'meRank', 'meLv', 'meXp', 'meNext', 'statGrid', 'ladder', 'recordBox',
@@ -1754,6 +1806,128 @@ body::before{
     }
   }
 
+  /* ---------- v4: 피격 아우라 · 충격파 ---------- */
+  var FEVER_RB = ['#ff5d7a', '#ffb03a', '#ffe94d', '#5ce08a', '#4bd3ff', '#a97bff'];
+  var auraLast = 0, auraLog = [];
+
+  function auraPalette(kind) {
+    var st = evoStage(), e = EVO[st - 1] || EVO[0], g = gearNow();
+    var c = e.tint, c2 = (g.id === 'kb') ? e.tint2 : g.color2;
+    if (kind === 'crit') { c = '#ffd24a'; c2 = '#ff7a1f'; }
+    else if (kind === 'fever' || kind === 'ultra') { c = '#8ff2ff'; c2 = '#ff6bd6'; }
+    return { c: c, c2: c2 };
+  }
+
+  function auraNode(layer, cls, vars) {
+    var n = document.createElement('div');
+    n.className = cls;
+    if (vars) for (var k in vars) if (vars.hasOwnProperty(k)) n.style.setProperty(k, vars[k]);
+    layer.appendChild(n);
+    return n;
+  }
+
+  function monsterAura(kind) {
+    if (!D.mAuraBack || !D.mAuraFront || !D.mImg || !D.mWrapIn) return;
+    var t = now();
+    if (t - auraLast < 40) return;
+    auraLast = t;
+    if (D.mAuraFront.childElementCount > 42) return;
+    kind = kind || 'normal';
+    var ir = D.mImg.getBoundingClientRect(), wr = D.mWrapIn.getBoundingClientRect();
+    if (!ir.width || !ir.height || !wr.width) return;
+
+    var cfg = { normal: [1, 0, 7], crit: [2, 12, 14], fever: [3, 14, 18], ultra: [3, 18, 24] }[kind] || [1, 0, 7];
+    var rings = cfg[0], rays = cfg[1], parts = cfg[2];
+    var life = kind === 'normal' ? 760 : (kind === 'crit' ? 900 : 1040);
+    var neon = (kind === 'fever' || kind === 'ultra');
+    var pal = auraPalette(kind);
+    var cx = ir.left - wr.left + ir.width * 0.5;
+    var cy = ir.top - wr.top + ir.height * 0.46;
+    var aw = Math.max(48, ir.width * 0.9), ah = Math.max(48, ir.height * 0.9);
+    var W = D.monsterWrap.style;
+    W.setProperty('--cx', cx.toFixed(1) + 'px');
+    W.setProperty('--cy', cy.toFixed(1) + 'px');
+    W.setProperty('--aw', aw.toFixed(1) + 'px');
+    W.setProperty('--ah', ah.toFixed(1) + 'px');
+    W.setProperty('--ac', pal.c);
+    W.setProperty('--ac2', pal.c2);
+    W.setProperty('--rl', (ir.width * 0.6).toFixed(1) + 'px');
+
+    var mk = [];
+    /* 1) 몸통 뒤로 번쩍이는 에너지 아우라 */
+    mk.push(auraNode(D.mAuraBack, 'aura-glow', null));
+    if (kind !== 'normal') mk.push(auraNode(D.mAuraBack, 'aura-glow hot', { '--d': '60ms' }));
+    /* 2) 몬스터 윤곽을 따라 번지는 빛 테두리 */
+    if (!D.mAuraBack.querySelector('.aura-sil')) {
+      var sil = document.createElement('img');
+      sil.className = 'aura-sil';
+      sil.alt = '';
+      sil.src = D.mImg.currentSrc || D.mImg.src || '';
+      sil.style.left = (ir.left - wr.left).toFixed(1) + 'px';
+      sil.style.top = (ir.top - wr.top).toFixed(1) + 'px';
+      sil.style.width = ir.width.toFixed(1) + 'px';
+      sil.style.height = ir.height.toFixed(1) + 'px';
+      D.mAuraBack.appendChild(sil);
+      mk.push(sil);
+    }
+    /* 3) 충격파 링 · 중앙 섬광 */
+    if (kind === 'crit') mk.push(auraNode(D.mAuraFront, 'aura-star', { '--w': (ir.height * 0.78).toFixed(1) + 'px' }));
+    if (neon) {
+      mk.push(auraNode(D.mAuraFront, 'aura-star', { '--w': (ir.height * 0.8).toFixed(1) + 'px', '--ac': '#fff8b0', '--ac2': '#7ff0ff' }));
+      mk.push(auraNode(D.mAuraFront, 'aura-star', { '--w': (ir.height * 1.02).toFixed(1) + 'px', '--ac': '#ff9ae8', '--ac2': '#8ff2ff', '--d': '110ms' }));
+    }
+    for (var i = 0; i < rings; i++) {
+      var rc = pal.c, rc2 = pal.c2;
+      if (neon) { rc = FEVER_RB[(i * 2) % FEVER_RB.length]; rc2 = FEVER_RB[(i * 2 + 1) % FEVER_RB.length]; }
+      else if (kind === 'crit' && i === 1) { rc = '#ff9a2e'; rc2 = '#ff5a1f'; }
+      mk.push(auraNode(D.mAuraFront, 'aura-ring' + (kind === 'normal' ? '' : ' strong'), {
+        '--ac': rc, '--ac2': rc2,
+        '--aw': (aw * (i === 0 ? 1 : 0.84)).toFixed(1) + 'px',
+        '--ah': (ah * (i === 0 ? 1 : 0.84)).toFixed(1) + 'px',
+        '--rs': (1.42 + i * 0.14).toFixed(2),
+        '--d': (i * 80) + 'ms'
+      }));
+    }
+    /* 4) 방사형 빛줄기 (스타버스트) */
+    for (var r2 = 0; r2 < rays; r2++) {
+      var ang = (360 / rays) * r2 + rand(-3, 3);
+      mk.push(auraNode(D.mAuraFront, 'aura-ray', {
+        '--a': ang.toFixed(1) + 'deg',
+        '--rl': (ir.width * rand(0.46, 0.8)).toFixed(1) + 'px',
+        '--d': Math.round(rand(0, 70)) + 'ms',
+        '--ac': neon ? FEVER_RB[r2 % FEVER_RB.length] : pal.c
+      }));
+    }
+    /* 5) 퍼지는 입자 */
+    for (var p = 0; p < parts; p++) {
+      var a2 = rand(0, Math.PI * 2), dist = rand(ir.width * 0.3, ir.width * 0.92);
+      mk.push(auraNode(D.mAuraFront, 'aura-p', {
+        '--dx': (Math.cos(a2) * dist).toFixed(1) + 'px',
+        '--dy': (Math.sin(a2) * dist - rand(8, 30)).toFixed(1) + 'px',
+        '--d': Math.round(rand(0, 80)) + 'ms',
+        '--s': rand(6, 12).toFixed(0) + 'px',
+        '--ac': neon ? FEVER_RB[p % FEVER_RB.length] : pal.c
+      }));
+    }
+    setTimeout(function () {
+      for (var n = 0; n < mk.length; n++) if (mk[n].parentNode) mk[n].parentNode.removeChild(mk[n]);
+    }, life + 220);
+
+    auraLog.push({ kind: kind, rings: rings, rays: rays, parts: parts, color: pal.c, color2: pal.c2, at: t });
+    if (auraLog.length > 24) auraLog.shift();
+  }
+
+  function auraInfo() {
+    var q = function (sel) { return document.querySelectorAll('#arena ' + sel).length; };
+    return {
+      ring: q('.aura-ring'), ray: q('.aura-ray'), part: q('.aura-p'), glow: q('.aura-glow'), sil: q('.aura-sil'),
+      total: q('.aura-ring,.aura-ray,.aura-p,.aura-glow,.aura-sil'),
+      fever: D.monsterWrap ? D.monsterWrap.classList.contains('fever-aura') : false,
+      last: auraLog[auraLog.length - 1] || null,
+      log: auraLog.slice(-6)
+    };
+  }
+
   /* ---------- 검 휘두르기 ---------- */
   var TIP_U = 0.765, TIP_V = 0.062;
   var SLASH = {
@@ -1913,10 +2087,18 @@ body::before{
     D.monsterWrap.classList.remove('hit');
     void D.monsterWrap.offsetWidth;
     if (!opt.auto) D.monsterWrap.classList.add('hit');
-    if (opt.crit) {
-      $('phone').classList.remove('shake'); void $('phone').offsetWidth; $('phone').classList.add('shake');
+    if (opt.crit || opt.ultra) {
+      var ph = $('phone');
+      ph.classList.remove('shake', 'shake-hard', 'shake-ultra');
+      void ph.offsetWidth;
+      ph.classList.add(opt.ultra ? 'shake-ultra' : 'shake-hard');
     }
     if (!opt.auto) sparks(opt.crit ? 9 : 5);
+    if (!opt.auto) {
+      var akind = opt.ultra ? 'ultra' : (opt.crit ? 'crit' : 'normal');
+      if (now() < feverUntil && akind !== 'ultra') akind = 'fever';
+      monsterAura(akind);
+    }
     updateHpBar();
     if (S.hp <= 0) killMonster();
   }
@@ -1968,6 +2150,7 @@ body::before{
 
     respawnTimer = setTimeout(function () {
       D.monsterWrap.classList.remove('dead');
+      D.monsterWrap.classList.add('idle');
       advanceStage();
     }, wasBoss ? 760 : 420);
   }
@@ -2083,7 +2266,7 @@ body::before{
     SFX.rest();
     banner('칼퇴 선언!', '휴식 모드 필살기 · ' + fmt(dmg) + ' 피해');
     swing('ultra');
-    hitMonster(dmg, { crit: true });
+    hitMonster(dmg, { crit: true, ultra: true });
     renderActions(); save();
   }
 
@@ -2200,6 +2383,7 @@ body::before{
     S.rec.feverCount = (S.rec.feverCount || 0) + 1;
     D.phone.classList.add('fever');
     $('arena').classList.add('fever');
+    if (D.monsterWrap) D.monsterWrap.classList.add('fever-aura');
     SFX.fever();
     banner('🔥 칼퇴 피버!', '5초간 공격력 2배 · 무지개 검기');
     showToast('🔥 칼퇴 피버 발동! 5초간 데미지 2배');
@@ -2217,6 +2401,7 @@ body::before{
     feverGauge = 0;
     D.phone.classList.remove('fever');
     $('arena').classList.remove('fever');
+    if (D.monsterWrap) D.monsterWrap.classList.remove('fever-aura');
     renderFever();
   }
 
@@ -3094,7 +3279,8 @@ body::before{
         return { lv: lv, stage: evoStage(lv), name: EVO[evoStage(lv) - 1].name, next: nx, badge: D.evoBadge ? D.evoBadge.textContent : '' };
       },
       evoBlade: function (id, st) { return gearBlade(id, st, true); },
-      openEvoInfo: openEvoInfo, renderEvo: renderEvo, evoBurst: evoBurst
+      openEvoInfo: openEvoInfo, renderEvo: renderEvo, evoBurst: evoBurst,
+      monsterAura: monsterAura, auraInfo: auraInfo
     };
   }
 
@@ -3103,7 +3289,6 @@ body::before{
 })();
 
 </script>
-
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
